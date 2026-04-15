@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Xuchuan Huang | 黄叙川</title>
+  <meta name="author" content="Xuchuan Huang">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="images/icon.jpg">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css">
+  <style>
+    :root {
+      --font-main: Cambria, Georgia, "Times New Roman", "Songti SC", "STSong", serif;
+      --bg: #f3f8ff;
+      --bg-soft: #e9f2ff;
+      --card: rgba(255, 255, 255, 0.72);
+      --card-border: rgba(89, 124, 189, 0.2);
+      --text: #1d2a45;
+      --text-soft: #536487;
+      --accent: #2f74d9;
+      --accent-2: #8d6cf2;
+      --max: 1080px;
+      --radius: 18px;
+      --shadow: 0 18px 40px rgba(62, 101, 170, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      font-size: 16px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(128, 206, 255, 0.35), transparent 42%),
+        radial-gradient(circle at 85% -2%, rgba(176, 157, 255, 0.3), transparent 38%),
+        linear-gradient(150deg, #f8fbff 0%, #eef5ff 45%, #eaf2ff 100%);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    p, li, a, span, em, strong, small {
+      font-family: inherit;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      filter: blur(85px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body::before {
+      background: rgba(46, 166, 255, 0.24);
+      top: -170px;
+      right: -120px;
+    }
+
+    body::after {
+      background: rgba(173, 131, 255, 0.2);
+      left: -160px;
+      bottom: 6%;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    a:hover {
+      color: #123f86;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .page {
+      width: min(96%, var(--max));
+      margin: 0 auto;
+      padding: 20px 0 48px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 26px;
+    }
+
+    .nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      font-size: 0.93rem;
+      border-radius: 999px;
+      color: #4f6287;
+    }
+
+    .nav a:hover {
+      text-decoration: none;
+      color: #173b77;
+      background: rgba(64, 120, 214, 0.11);
+    }
+
+    .hero {
+      max-width: 980px;
+      margin: 8px auto 22px;
+    }
+
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+
+    .intro-card {
+      padding: 30px 34px;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.28fr 0.72fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .about-photo {
+      display: flex;
+      justify-content: center;
+    }
+
+    .name {
+      margin: 0;
+      font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      text-align: center;
+      background: linear-gradient(95deg, #11294f, #2b68cc 45%, #6f54dd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .intro-text {
+      margin-top: 14px;
+      margin-bottom: 20px;
+      font-size: 1.08rem;
+      color: var(--text-soft);
+      text-align: justify;
+    }
+
+    .intro-text a,
+    .intro-text em,
+    .intro-text strong,
+    .intro-text span {
+      font-size: inherit;
+      font-family: inherit;
+      line-height: inherit;
+      font-weight: inherit;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .quick-links a {
+      font-size: 0.95rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(78, 123, 199, 0.28);
+      color: #17478e;
+      background: rgba(255, 255, 255, 0.66);
+    }
+
+    .quick-links a:hover {
+      text-decoration: none;
+      border-color: rgba(56, 109, 204, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .about-photo img {
+      width: 100%;
+      max-width: 240px;
+      border-radius: 18px;
+      border: none;
+      box-shadow: 0 10px 22px rgba(66, 102, 165, 0.14);
+    }
+
+    .section {
+      margin-top: 22px;
+    }
+
+    .section-card {
+      padding: 22px 24px;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1.45rem;
+      letter-spacing: 0.03em;
+      color: #1a2f57;
+    }
+
+    .section-note {
+      margin: -3px 0 18px;
+      color: var(--text-soft);
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    .collab-note {
+      width: min(78ch, 100%);
+      justify-self: center;
+      margin: 2px auto 6px;
+    }
+
+    .research-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .research-item {
+      display: grid;
+      grid-template-columns: 312px 1fr;
+      gap: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(98, 135, 199, 0.2);
+      background: rgba(255, 255, 255, 0.62);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      align-items: center;
+    }
+
+    .research-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(65, 123, 218, 0.45);
+    }
+
+    .research-item img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid rgba(95, 132, 194, 0.2);
+      object-fit: contain;
+      display: block;
+      align-self: center;
+    }
+
+    .stars-badge {
+      height: 20px;
+      width: auto;
+      margin-left: 4px;
+      vertical-align: text-bottom;
+    }
+
+    .paper-title {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      line-height: 1.45;
+      color: #182f59;
+      font-weight: 700;
+    }
+
+    .paper-title a {
+      font-size: inherit;
+      font-family: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+    }
+
+    .authors,
+    .paper-links,
+    .paper-desc {
+      margin: 0 0 6px;
+      color: var(--text-soft);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .authors a,
+    .authors em,
+    .authors strong,
+    .authors span,
+    .paper-links a,
+    .paper-links em,
+    .paper-links strong,
+    .paper-links span,
+    .paper-desc a,
+    .paper-desc em,
+    .paper-desc strong,
+    .paper-desc span {
+      font-size: inherit;
+      font-family: inherit;
+      line-height: inherit;
+    }
+
+    .paper-links {
+      color: #395f9f;
+    }
+
+    .award-note {
+      color: #b74848;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-soft);
+    }
+
+    .list li {
+      margin-bottom: 9px;
+      font-size: 1.03rem;
+    }
+
+    .list li a,
+    .list li strong,
+    .list li em,
+    .list li span {
+      font-size: inherit;
+      font-family: inherit;
+      line-height: inherit;
+    }
+
+    .experience-grid {
+      display: grid;
+      gap: 13px;
+    }
+
+    .experience-item {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 16px;
+      align-items: center;
+      border: 1px solid rgba(98, 135, 199, 0.2);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.62);
+      padding: 14px;
+    }
+
+    .experience-item img {
+      width: 92px;
+      border-radius: 10px;
+      border: 1px solid rgba(95, 132, 194, 0.24);
+      background: #ffffff;
+      padding: 4px;
+    }
+
+    .experience-item p {
+      margin: 0;
+      font-size: 1.03rem;
+      color: var(--text-soft);
+    }
+
+    .experience-item strong {
+      color: #1b335d;
+    }
+
+    .footnote {
+      margin-top: 26px;
+      text-align: center;
+      color: var(--text-soft);
+      border-top: 1px solid rgba(89, 124, 189, 0.22);
+      padding-top: 18px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .about-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .about-photo {
+        justify-content: flex-start;
+      }
+
+      .about-photo img {
+        max-width: 210px;
+      }
+
+      .research-item {
+        grid-template-columns: 1fr;
+      }
+
+      .research-item img {
+        max-width: none;
+        height: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: min(97%, var(--max));
+      }
+
+      .intro-card,
+      .section-card {
+        padding: 18px 16px;
+      }
+
+      .nav-inner {
+        justify-content: center;
+      }
+
+      .experience-item {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      var a_idx = 0;
+      window.onclick = function (event) {
+        var a = new Array("✨", "🤖", "👩‍💻", "🎆", "🎉", "🎊", "🎦", "🎵", "💗", "💤", "🌈", "🌞");
+        var heart = document.createElement("b");
+        heart.onselectstart = new Function("event.returnValue=false");
+        document.body.appendChild(heart).innerHTML = a[a_idx];
+        a_idx = (a_idx + 1) % a.length;
+        heart.style.cssText = "position: fixed;left:-100%;";
+        var f = 16;
+        var x = event.clientX - f / 2;
+        var y = event.clientY - f;
+        var c = randomColor();
+        var alpha = 1;
+        var scale = 1.2;
+        var timer = setInterval(function () {
+          if (alpha <= 0) {
+            document.body.removeChild(heart);
+            clearInterval(timer);
+          } else {
+            heart.style.cssText = "font-size:16px;cursor: default;position: fixed;color:" +
+              c + ";left:" + x + "px;top:" + y + "px;opacity:" + alpha + ";transform:scale(" + scale + ");";
+            y--;
+            alpha -= 0.016;
+            scale += 0.002;
+          }
+        }, 15);
+      };
+      function randomColor() {
+        return "rgb(" + (~~(Math.random() * 255)) + "," + (~~(Math.random() * 255)) + "," + (~~(Math.random() * 255)) + ")";
+      }
+    }());
+  </script>
+</head>
+<body>
+  <div class="page">
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#services">Services</a>
+        <a href="#awards">Awards</a>
+        <a href="#misc.">Misc</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="about">
+      <div class="intro-card">
+        <div class="about-layout">
+          <div>
+            <h1 class="name">Xuchuan Huang | 黄叙川</h1>
+            <p class="intro-text">
+              I am an undergraduate student at <a href="https://yuanpei.pku.edu.cn/" target="_blank">Yuanpei College</a> of
+              <a href="https://english.pku.edu.cn/" target="_blank">Peking University</a>.
+              I am advised by Prof. <a href="https://www.yangyaodong.com/" target="_blank">Yaodong Yang</a> at
+              <a href="https://pair-lab.ai" target="_blank">PAIR Lab</a>.
+              Previously, I was a research assistant at <a href="https://linsats.github.io/" target="_blank">NUS LinS Lab</a>, and an intern at
+              <a href="http://www.psibot.ai/" target="_blank">Psibot</a> and <a href="https://www.baai.ac.cn" target="_blank">BAAI</a>.
+              My current research interests lie in embodied AI, especially learning dexterous manipulation from human data, with the goal of building general-purpose embodied agents capable of completing diverse tasks in the real world.
+              I am always enthusiastic about exploring new ideas and opportunities. Feel free to reach out if you would like to connect or collaborate! 👏
+            </p>
+            <div class="quick-links">
+              <a href="https://scholar.google.com/citations?hl=zh-CN&user=k9i4IUsAAAAJ" target="_blank">Google Scholar</a>
+              <a href="https://github.com/HuangXuchuan" target="_blank">Github</a>
+              <a href="mailto:happyfern8887@gmail.com" target="_blank">E-mail</a>
+              <a href="images/WeChat.png" target="_blank">WeChat</a>
+            </div>
+          </div>
+          <div class="about-photo">
+            <img src="images/portrait.jpg" alt="profile photo">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="section" id="research">
+      <div class="glass section-card">
+        <h2 class="section-title">Research</h2>
+        <p class="section-note">* equal contribution</p>
+        <div class="research-list">
+          <article class="research-item">
+            <img src="images/maniladder.png" alt="ManiLadder">
+            <div>
+              <h3 class="paper-title"><a href="https://maniladdericra.github.io/" target="_blank">ManiLadder: Benchmarking Manipulation Intelligence Frontier via a Categorized and Multi-Level Task Ladder</a></h3>
+              <p class="authors"><a href="https://huangxuchuan.github.io/" target="_blank"><strong>Xuchuan Huang</strong></a>*, <a href="https://chongkaigao.com/" target="_blank">Chongkai Gao</a>*, Jieao Shi*, <a href="https://ella-e.github.io/" target="_blank">Zhaoyu Mu</a>*, Boren Zheng, Zhuoran Li, Nga Teng Chan, <a href="https://linsats.github.io/" target="_blank">Lin Shao</a></p>
+              <p class="paper-links"><a href="https://maniladdericra.github.io/" target="_blank">Project Page</a></p>
+              <p class="paper-desc">We introduce ManiLadder, a large-scale simulation benchmark designed to quantitatively assess progress in robotic manipulation intelligence and capacity. It turns "How difficult a task can my algorithm solve?" into a measurable ladder to climb.</p>
+            </div>
+          </article>
+
+          <article class="research-item">
+            <img src="images/VLAsurvey.png" alt="VLA Survey">
+            <div>
+              <h3 class="paper-title"><a href="https://arxiv.org/abs/2507.01925" target="_blank">A Survey on Vision-Language-Action Models: An Action Tokenization Perspective</a></h3>
+              <p class="authors"><a href="https://ivan-zhong.github.io/" target="_blank">Yifan Zhong</a>*, <a href="https://changwinde.github.io/" target="_blank">Fengshuo Bai</a>*, <a href="https://phython96.github.io/" target="_blank">Shaofei Cai</a>, <a href="https://huangxuchuan.github.io/" target="_blank"><strong>Xuchuan Huang</strong></a>, Zhang Chen, Xiaowei Zhang, <a href="https://yuanfei-wang.github.io/" target="_blank">Yuanfei Wang</a>, Shaoyang Guo, Tianrui Guan, Ka Nam Lui, Zhiquan Qi, <a href="https://zero-lab-pku.github.io/personwise/liangyitao/" target="_blank">Yitao Liang</a>, <a href="https://cypypccpy.github.io/" target="_blank">Yuanpei Chen</a>, <a href="https://www.yangyaodong.com/" target="_blank">Yaodong Yang</a></p>
+              <p class="paper-links"><a href="https://github.com/Psi-Robot/Awesome-VLA-Papers" target="_blank">Project Page</a> / <a href="https://arxiv.org/abs/2507.01925" target="_blank">Paper</a></p>
+              <p class="paper-desc">We observe that current VLA models can be unified under a single framework: vision and language inputs are processed by a series of VLA modules, producing a chain of action tokens that progressively encode more grounded and actionable information, ultimately generating executable actions.</p>
+            </div>
+          </article>
+
+          <article class="research-item">
+            <img src="images/DexGraspVLA.png" alt="DexGraspVLA">
+            <div>
+              <h3 class="paper-title"><a href="https://dexgraspvla.github.io/" target="_blank">DexGraspVLA: A Vision-Language-Action Framework Towards General Dexterous Grasping</a></h3>
+              <p class="authors"><a href="https://ivan-zhong.github.io/" target="_blank">Yifan Zhong</a>*, <a href="https://huangxuchuan.github.io/" target="_blank"><strong>Xuchuan Huang</strong></a>*, Ruochong Li, <a href="https://github.com/CeyaoZhang" target="_blank">Ceyao Zhang</a>, <a href="https://zero-lab-pku.github.io/personwise/liangyitao/" target="_blank">Yitao Liang</a>, <a href="https://www.yangyaodong.com/" target="_blank">Yaodong Yang</a>, <a href="https://cypypccpy.github.io/" target="_blank">Yuanpei Chen</a></p>
+              <p class="paper-links"><em><strong>AAAI'2026 Oral Presentation.</strong></em><br><a href="https://dexgraspvla.github.io/" target="_blank">Project Page</a> / <a href="https://arxiv.org/abs/2502.20900" target="_blank">Paper</a> / <a href="https://github.com/Psi-Robot/DexGraspVLA" target="_blank">Code</a> / <a href="https://www.youtube.com/watch?v=X0Sq7q-bfI8" target="_blank">Video</a> </p>
+              <p class="paper-desc">DexGraspVLA is a hierarchical framework for general-purpose dexterous grasping, which achieves over 90% zero-shot success in diverse real-world scenarios.</p>
+            </div>
+          </article>
+
+          <article class="research-item">
+            <img src="images/TerraX.png" alt="TerraX">
+            <div>
+              <h3 class="paper-title"><a href="http://poss.pku.edu.cn/terrax.html" target="_blank">TerraX: Visual Terrain Classification Enhanced by Vision-Language Models</a></h3>
+              <p class="authors">Hongze Li*, <a href="https://huangxuchuan.github.io/" target="_blank"><strong>Xuchuan Huang</strong></a>*, Xinhai Chang*, Jun Zhou, <a href="http://poss.pku.edu.cn/members/zhaohj/index.htm" target="_blank">Huijing Zhao</a></p>
+              <p class="paper-links"><em><strong>IROS'2025 Oral Presentation.</strong></em><br><a href="http://poss.pku.edu.cn/terrax.html" target="_blank">Project Page</a></p>
+              <p class="paper-desc">TerraX is a vision-language framework for terrain classification, featuring the TerraData dataset, TerraBench benchmark, and TerraCLIP model.</p>
+            </div>
+          </article>
+
+          <article class="research-item">
+            <img src="images/progressgym.png" alt="ProgressGym">
+            <div>
+              <h3 class="paper-title"><a href="https://arxiv.org/abs/2406.20087" target="_blank">ProgressGym: Alignment with a Millennium of Moral Progress</a></h3>
+              <p class="authors"><a href="https://tianyiqiu.net/" target="_blank">Tianyi Qiu</a>*, Yang Zhang*, <a href="https://huangxuchuan.github.io/" target="_blank"><strong>Xuchuan Huang</strong></a>, Jasmine Xinze Li, <a href="https://jijiaming.com/" target="_blank">Jiaming Ji</a>, <a href="https://www.yangyaodong.com/" target="_blank">Yaodong Yang</a></p>
+              <p class="paper-links"><em><strong>NeurIPS'2024 Spotlight, Dataset & Benchmark Track.</strong></em><br><a href="https://arxiv.org/abs/2406.20087" target="_blank">Paper</a> / <a href="https://github.com/PKU-Alignment/ProgressGym" target="_blank">Code</a> / <a href="https://pku-alignment.github.io/ProgressGym/" target="_blank">Documentation</a> / <a href="https://huggingface.co/collections/PKU-Alignment/progressgym-666735fcf3e4efa276226eaa" target="_blank">Hugging Face</a></p>
+              <p class="paper-desc">To empower progress alignment, ProgressGym is a benchmark for training AI to track, predict, and co-evolve with human moral progress.</p>
+            </div>
+          </article>
+
+          <p class="section-note collab-note">Thanks to some surprising and fortunate collaborations, I've also been involved in a few projects in political science and computational social science, which offered a quite refreshing experience! 😃</p>
+
+          <article class="research-item">
+            <img src="images/Israeli-Palestinian-Conflict.png" alt="Israeli-Palestinian Conflict">
+            <div>
+              <h3 class="paper-title">When Chinese Social Media Meet the Israeli Palestinian Conflict: Opinion Leaders, Moral Emotions, and Cultural Distance</h3>
+              <p class="authors">Cheng Tan, <a href="https://huangxuchuan.github.io/" target="_blank"><strong>Xuchuan Huang</strong></a>, Zijie Yu, <a href="https://sites.google.com/view/yanjunliu" target="_blank">Yanjun Liu</a></p>
+              <p class="paper-links"><em><strong>NCA 2025.</strong></em><br><span class="award-note"><em><strong>Grand Prize</strong></em></span> in 32nd Challenge Cup of PKU.<br><span class="award-note"></p>
+              <p class="paper-desc">We analyze over 130,000 Weibo comments on the 2023 Israel-Palestine conflict to examine how public opinion forms and spreads in Chinese social media. It reveals how factors like verified accounts, moral framing, and cultural similarity shape sentiment dynamics in Chinese online discourse.</p>
+            </div>
+          </article>
+
+          <article class="research-item">
+            <img src="images/black-myth-wukong.png" alt="Black Myth Wukong">
+            <div>
+              <h3 class="paper-title">Global Emotions and Imaginations around Black Myth: Wukong: A Multilingual Analysis of Over 90, 000 Tweets</h3>
+              <p class="authors">Cheng Tan, <a href="https://huangxuchuan.github.io/" target="_blank"><strong>Xuchuan Huang</strong></a>, Zijie Yu, <a href="https://sites.google.com/view/yanjunliu" target="_blank">Yanjun Liu</a></p>
+              <p class="paper-desc">We analyze 92,000+ multilingual tweets about Black Myth: Wukong to uncover how cultural, political, and emotional interpretations vary across linguistic communities. Using sentiment analysis and topic modeling, it highlights the complexities of global cultural exchange and digital geopolitics.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="glass section-card">
+        <h2 class="section-title">Services</h2>
+        <ul class="list">
+          <li>Reviewer: ICRA 2026</li>
+          <li>Teaching Assistant: Fundamentals of Artificial Intelligence (Spring 2025, by Prof. <a href="https://ligechina.github.io/" target="_blank">Ge Li</a>)</li>
+          <li>Teaching Assistant: Introduction to Computation (Autumn 2024, by Prof. <a href="https://ligechina.github.io/" target="_blank">Ge Li</a>)</li>
+          <li>Teaching Assistant: Innovative Design of Internet Products (Spring 2023, in <a href="https://yuanpei.pku.edu.cn/" target="_blank">Yuanpei College</a>)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!--
+    <section class="section" id="experience">
+      <div class="glass section-card">
+        <h2 class="section-title">Experience</h2>
+        <div class="experience-grid">
+          <article class="experience-item">
+            <img src="images/psibot.jpg" alt="PKU-PsiBot Joint Lab">
+            <p>
+              <strong><a href="http://www.psibot.ai/" target="_blank">PKU-PsiBot Joint Lab</a></strong><br>
+              <em>2024.10 - 2025.08</em><br>
+              <strong>Research Intern</strong><br>
+              Work with: <a href="https://cypypccpy.github.io/" target="_blank">Yuanpei Chen</a><br>
+              Supervised by: <a href="https://www.yangyaodong.com/" target="_blank">Yaodong Yang</a>
+            </p>
+          </article>
+          <article class="experience-item">
+            <img src="images/PKU.png" alt="Peking University">
+            <p>
+              <strong><a href="https://english.pku.edu.cn/" target="_blank">Peking University (PKU)</a></strong><br>
+              <em>2022.09 - Present</em><br>
+              <strong>Undergraduate Student</strong><br>
+              Major: Data Science and Artificial Intelligence
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+    -->
+
+    <section class="section" id="awards">
+      <div class="glass section-card">
+        <h2 class="section-title">Selected Awards</h2>
+        <ul class="list">
+          <li>2025: <strong>Peking University Outstanding Student</strong></li>
+          <li>2025: Huirong Li Scholarship</li>
+          <li>2024: <strong>Beijing Natural Science Foundation for undergraduates</strong></li>
+          <li>2024: Peking University Tan Siu Lin Oversea Exchange Endowment For Undergraduates</li>
+          <li>2024: <strong>First Prize</strong> in National Undergraduate Honors College Student Research and Innovation Competition</li>
+          <li>2024: <strong>First Prize</strong> in Jiang Zehan Cup Mathematical Modelling Competition</li>
+          <li>2024: <strong>Grand Prize</strong> in 32nd Challenge Cup of Peking University</li>
+          <li>2022: Peking University Freshman Scholarship</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="misc">
+      <div class="glass section-card">
+        <h2 class="section-title">Miscellaneous</h2>
+        <ul class="list">
+          <li>I’ve been practicing Chinese brush calligraphy 🖌 for many years, with a particular love for regular script and clerical script in the style of Yan Zhenqing (颜真卿). I’ve been fortunate to receive several awards in calligraphy competitions.</li>
+          <li>I’m also an avid music listener 🎧 and an admirer of <a href="https://music.163.com/#/artist?id=5771" target="_blank">Vae Xu (许嵩)</a> and <a href="https://www.edsheeran.com" target="_blank">Ed Sheeran</a>.</li>
+          <li>In my free time, I enjoy watching films 🎬, traveling ✈️, hiking ⛰️, and working out 🏋️.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

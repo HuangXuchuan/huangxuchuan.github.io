@@ -1,2 +1,2 @@
 # huangxuchuan.github.io
-Xuchuan Huang's Personal Website
+My personal website
